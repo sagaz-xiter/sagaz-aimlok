@@ -324,31 +324,14 @@ input[type=range] {
 
 // ⚠️ MODO AGRESSIVO: PUXA FORTE PRA CAPA, SEM SUAVIDADE
 const precision_settings = {    
-  // Bem alto, quase grudado
   precision_level: 0.98,               
-
-  // Focado em headshot/capa
   headshot_mode: true,                
-
-  // Estabilidade alta pra não tremer
   stability: 0.999,                     
-
-  // Reação bem rápida (puxa rápido pro alvo)
   reaction_time: "fast",        
-
-  // Puxando forte pra cima (capa agressiva)
   vertical_multiplier: 1.85,           
-
-  // SEM suavidade (puxa seco mesmo)
   smoothness: false,                    
-
-  // Segue o inimigo em movimento
   tracking_assist: true,               
-
-  // Correção fina, mas rápida
   micro_adjustment: true,              
-
-  // Tremor zero
   shake_reduction: 1.0                
 };   
 
@@ -438,7 +421,6 @@ targetOptions.querySelectorAll('button').forEach(btn => {
 activateBtn.addEventListener('click', () => {    
     const msg = document.getElementById('executeMessage');    
 
-    // Logando a config agressiva
     console.log('Configuração de precisão usada (MODO AGRESSIVO):', precision_settings);
 
     msg.textContent = 'executando arquivos...';    
@@ -477,4 +459,4 @@ neonColorInput.addEventListener('input', (e) => {
 
 </script>    
 </body>    
-                                            </html>
+                        </html>

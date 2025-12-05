@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">    
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">    
+<title>Sagaz Aimlock Neon</title>    
+
+<style>
+:root {      
+    --neon: #ff1a1a;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+    user-select:none;
+}
+
+html, body {
+    width:100%;
+    height:100%;
+    background:black;
+    color:white;
+    overflow:hidden;
+}
+
+/* ================= PARTICLES ================= */
+.particles {
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index:0;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--neon);
+    border-radius: 50%;
+    opacity: 0.8;
+    filter: drop-shadow(0 0 6px var(--neon));
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0); opacity: 0.7; }
+    50% { transform: translate(20px, -80px); opacity: 1; }
+    100% { transform: translate(-20px, -140px); opacity: 0; }
+}
+
+/* ================= LOGIN ================= */
+.login-container {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    width:360px;
+    padding:22px;
+    background:#111;
+    border-radius:16px;
+    text-align:center;
+    z-index:3;
+    border:2px solid var(--neon);
+    box-shadow:0 0 20px var(--neon);
+}
+
+.login-container h1{
+    margin-bottom:12px;
+    color:var(--neon);
+    text-shadow:0 0 10px var(--neon);
+}
+
+.login-container input {
+    width:90%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:8px;
+    background:#222;
+    color:white;
+    outline:none;
+}
+
+.login-container button {
+    padding:12px 30px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:var(--neon);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 10px var(--neon);
+}
+
+/* ================= PAINEL ================= */
+.panel-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    padding: 22px;
+    background: #0d0d0d;
+    border-radius: 16px;
+    text-align: center;
+    z-index: 2;
+    border: 2px solid var(--neon);
+    box-shadow: 0 0 20px var(--neon), inset 0 0 20px var(--neon);
+}
+
+.panel-header h1 {
+    margin-bottom:8px;
+    color:var(--neon);
+    text-shadow:0 0 10px var(--neon);
+}
+
+/* ================= BODY ================= */
+.panel-body {
+    display:flex;
+    margin-top:12px;
+    gap:12px;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    width:120px;
+}
+
+.catalog-btn {
+    padding:10px;
+    border:none;
+    cursor:pointer;
+    background:#222;
+    color:white;
+    border-radius:8px;
+    font-weight:bold;
+    box-shadow:0 0 6px var(--neon);
+}
+
+.catalog-btn.active {
+    background:var(--neon);
+    box-shadow:0 0 10px var(--neon);
+}
+
+/* ================= CONTEÚDO ================= */
+.content {
+    flex:1;
+}
+
+/* ================= OPÇÕES ================= */
+.option-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:10px;
+    text-align:left;
+}
+
+.option-row span{
+    font-size:14px;
+}
+
+.option-box {
+    width:26px;
+    height:26px;
+    background:#444;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:4px;
+    box-shadow:0 0 6px var(--neon);
+}
+
+.option-box.active {
+    background:var(--neon);
+}
+
+/* ================= FOV ================= */
+.fov-bar,
+.fov-counter {
+    margin-top:8px;
+    font-weight:bold;
+    color:var(--neon);
+}
+
+input[type=range] {
+    width:100%;
+    margin-top:4px;
+}
+
+/* ================= TARGET ================= */
+.target-select {
+    margin-top:10px;
+}
+
+.target-select button,
+.target-options button {
+    padding:7px 12px;
+    cursor:pointer;
+    background:#222;
+    color:white;
+    border:none;
+    border-radius:6px;
+    box-shadow:0 0 5px var(--neon);
+    margin-top:6px;
+}
+
+/* ================= ATIVAR ================= */
+#activateBtn {
+    margin-top:14px;
+    padding:12px 20px;
+    background:var(--neon);
+    border:none;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 0 10px var(--neon);
+}
+
+/* ================= INFO ================= */
+.color-picker-box {
+    margin-top: 15px;
+    padding: 12px;
+    background: #111;
+    border-radius: 8px;
+    border: 1px solid var(--neon);
+    box-shadow: 0 0 10px var(--neon);
+}
+</style>
+</head>    
+
+<body>    
+
+<div class="particles"></div>    
+
+<div class="login-container" id="loginContainer">    
+    <h1>SAGAZ XITER AIMLOCK</h1>    
+    <input type="text" id="keyInput" placeholder="Digite a key">    
+    <button id="loginBtn">Entrar</button>    
+    <p id="loginMessage"></p>    
+</div>    
+
+<div class="panel-container" id="panelContainer" style="display:none;">    
+    <div class="panel-header">    
+        <h1>SAGAZ XITER AIMLOCK</h1>    
+        <hr class="header-separator">    
+    </div>    
+
+    <div class="panel-body">    
+
+        <div class="sidebar">    
+            <button class="catalog-btn active" id="catalogAimlock">Aimlock</button>    
+            <button class="catalog-btn" id="catalogInfo">Info</button>    
+        </div>    
+
+        <div class="content">    
+
+            <div id="aimlockContent">    
+
+                <div class="option-row">    
+                    <div class="option-box" id="aimlockHead"></div>    
+                    <span>Aimlock Head</span>    
+
+                    <div class="option-box" id="precision"></div>    
+                    <span>Precision</span>    
+                </div>    
+
+                <div class="option-row">    
+                    <div class="option-box" id="auxCapa"></div>    
+                    <span>Auxiliar capa</span>    
+
+                    <div class="option-box" id="removerTremor"></div>    
+                    <span>Remover tremor</span>    
+                </div>    
+
+                <div class="fov-bar">FOV</div>    
+                <input type="range" id="fovSlider" min="0" max="10" value="0">    
+                <div class="fov-counter">[<span id="fovValue">0</span>]</div>    
+
+                <div class="target-select">    
+                    <button id="targetBtn">Escolher alvo</button>    
+                    <div id="targetOptions" class="target-options" style="display:none;">    
+                        <button data-target="Cabeça">Cabeça</button>    
+                        <button data-target="Pescoço">Pescoço</button>    
+                        <button data-target="Peito">Peito</button>    
+                    </div>    
+                    <span id="selectedTarget"></span>    
+                </div>    
+
+                <button id="activateBtn" disabled>INJECT</button>    
+                <p id="executeMessage"></p>    
+            </div>    
+
+            <div id="infoContent" style="display:none;">    
+                <p>Status: on-line ✅</p>    
+                <p>Versão: 3.0.0.1</p>    
+                <p>Criador: by_negão</p>    
+                <p>Exp: PERMANENTE</p>    
+
+                <div class="color-picker-box">    
+                    <label for="colorPicker">Escolha a cor neon:</label>    
+                    <input type="color" id="colorPicker" value="#ff1a1a">    
+                </div>    
+            </div>    
+
+        </div>    
+    </div>    
+</div>    
+
+<script>    
+
+// ⚠️ MODO AGRESSIVO: PUXA FORTE PRA CAPA, SEM SUAVIDADE
+const precision_settings = {    
+  // Bem alto, quase grudado
+  precision_level: 0.98,               
+
+  // Focado em headshot/capa
+  headshot_mode: true,                
+
+  // Estabilidade alta pra não tremer
+  stability: 0.999,                     
+
+  // Reação bem rápida (puxa rápido pro alvo)
+  reaction_time: "fast",        
+
+  // Puxando forte pra cima (capa agressiva)
+  vertical_multiplier: 1.85,           
+
+  // SEM suavidade (puxa seco mesmo)
+  smoothness: false,                    
+
+  // Segue o inimigo em movimento
+  tracking_assist: true,               
+
+  // Correção fina, mas rápida
+  micro_adjustment: true,              
+
+  // Tremor zero
+  shake_reduction: 1.0                
+};   
+
+// LOGIN    
+const key = "N";    
+const loginBtn = document.getElementById('loginBtn');    
+const keyInput = document.getElementById('keyInput');    
+const loginMessage = document.getElementById('loginMessage');    
+const loginContainer = document.getElementById('loginContainer');    
+const panelContainer = document.getElementById('panelContainer');    
+
+loginBtn.addEventListener('click', () => {    
+    if (keyInput.value === key) {    
+        loginContainer.style.display = 'none';    
+        panelContainer.style.display = 'block';    
+    } else {    
+        loginMessage.textContent = 'Chave incorreta, tente novamente';    
+    }    
+});    
+
+// CATALOGOS    
+const catalogAimlock = document.getElementById('catalogAimlock');    
+const catalogInfo = document.getElementById('catalogInfo');    
+const aimlockContent = document.getElementById('aimlockContent');    
+const infoContent = document.getElementById('infoContent');    
+
+catalogAimlock.addEventListener('click', () => {    
+    catalogAimlock.classList.add('active');    
+    catalogInfo.classList.remove('active');    
+    aimlockContent.style.display = 'block';    
+    infoContent.style.display = 'none';    
+});    
+
+catalogInfo.addEventListener('click', () => {    
+    catalogInfo.classList.add('active');    
+    catalogAimlock.classList.remove('active');    
+    aimlockContent.style.display = 'none';    
+    infoContent.style.display = 'block';    
+});    
+
+// OPÇÕES    
+const options = ['aimlockHead','precision','auxCapa','removerTremor'];    
+const activateBtn = document.getElementById('activateBtn');    
+
+options.forEach(id => {    
+    const el = document.getElementById(id);    
+    el.addEventListener('click', () => {    
+        el.classList.toggle('active');    
+        el.textContent = el.classList.contains('active') ? '✔' : '';    
+        checkActivation();    
+    });    
+});    
+
+function checkActivation() {    
+    const anyActive = options.some(id =>    
+        document.getElementById(id).classList.contains('active')    
+    );    
+    activateBtn.disabled = !anyActive;    
+}    
+
+// FOV    
+const fovSlider = document.getElementById('fovSlider');    
+const fovValue = document.getElementById('fovValue');    
+
+fovSlider.addEventListener('input', () => {    
+    fovValue.textContent = fovSlider.value;    
+});    
+
+// TARGET    
+const targetBtn = document.getElementById('targetBtn');    
+const targetOptions = document.getElementById('targetOptions');    
+const selectedTarget = document.getElementById('selectedTarget');    
+
+targetBtn.addEventListener('click', () => {    
+    targetOptions.style.display =    
+        targetOptions.style.display === 'block' ? 'none' : 'block';    
+});    
+
+targetOptions.querySelectorAll('button').forEach(btn => {    
+    btn.addEventListener('click', () => {    
+        selectedTarget.textContent = btn.dataset.target;    
+        targetOptions.style.display = 'none';    
+    });    
+});    
+
+// ATIVAR AUXÍLIO    
+activateBtn.addEventListener('click', () => {    
+    const msg = document.getElementById('executeMessage');    
+
+    // Logando a config agressiva
+    console.log('Configuração de precisão usada (MODO AGRESSIVO):', precision_settings);
+
+    msg.textContent = 'executando arquivos...';    
+
+    setTimeout(() => {    
+        msg.textContent = 'arquivos injetados ☑️';    
+        let opened = false;    
+        try { window.location.href = 'com.dts.freefireth://'; opened = true; } catch {}    
+        try { window.location.href = 'freefire://'; opened = true; } catch {}    
+        setTimeout(() => {    
+            if (!opened) try { window.location.href = 'com.dts.ffmax://'; opened = true; } catch {}    
+            if (!opened) msg.textContent = 'erro: não foi possível abrir o aplicativo';    
+        }, 500);    
+    }, 1000);    
+});    
+
+// PARTICULAS    
+const particlesContainer = document.querySelector('.particles');    
+function createParticles() {    
+    for (let i = 0; i < 80; i++) {    
+        const particle = document.createElement('div');    
+        particle.classList.add('particle');    
+        particle.style.top = Math.random() * 100 + '%';    
+        particle.style.left = Math.random() * 100 + '%';    
+        particle.style.animationDelay = (Math.random() * 6) + 's';    
+        particlesContainer.appendChild(particle);    
+    }    
+}    
+createParticles();    
+
+// COR NEON    
+const neonColorInput = document.getElementById('colorPicker');    
+neonColorInput.addEventListener('input', (e) => {    
+    document.documentElement.style.setProperty('--neon', e.target.value);    
+});    
+
+</script>    
+</body>    
+                                            </html>
